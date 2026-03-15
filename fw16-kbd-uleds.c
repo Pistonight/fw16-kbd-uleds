@@ -651,13 +651,15 @@ int main(int argc, char **argv) {
     uled_ctx_t ctxs[4];
     size_t num_ctxs = 0;
     memset(ctxs, 0, sizeof(ctxs));
+    for (int i = 0; i < 4; i++) {
+        ctxs[i].fd = -1;
+    }
 
     if (mode == FW_MODE_SEPARATE) {
         for (size_t i = 0; i < all_len; i++) {
             int type = get_type(all_targets[i].pid);
             if (ctxs[type].targets_len == 0) {
                 snprintf(ctxs[type].name, sizeof(ctxs[type].name), "%s", type_names[type]);
-                ctxs[type].fd = -1;
             }
             if (ctxs[type].targets_len < 16) {
                 ctxs[type].targets[ctxs[type].targets_len++] = all_targets[i];
@@ -666,7 +668,6 @@ int main(int argc, char **argv) {
     } else {
         // Unified mode
         snprintf(ctxs[0].name, sizeof(ctxs[0].name), "framework::kbd_backlight");
-        ctxs[0].fd = -1;
         for (size_t i = 0; i < all_len && i < 16; i++) {
             ctxs[0].targets[ctxs[0].targets_len++] = all_targets[i];
         }
